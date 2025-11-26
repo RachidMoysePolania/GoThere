@@ -10,7 +10,8 @@ import (
 
 var port string
 
-// relayCmd represents the relay command
+// relayCmd represents the relay command.
+// It starts the relay server, which facilitates communication between clients and servers.
 var relayCmd = &cobra.Command{
 	Use:   "relay",
 	Short: "Start the relay server",

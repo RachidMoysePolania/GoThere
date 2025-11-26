@@ -12,6 +12,11 @@ import (
 var servers = make(map[string]net.Conn)
 var lock = &sync.Mutex{}
 
+// StartRelayServer starts the relay server, which listens for incoming connections
+// from clients and servers. It runs indefinitely, accepting and handling new connections
+// in separate goroutines.
+//
+// port is the port number on which the relay server will listen for connections.
 func StartRelayServer(port string) {
 	log.Println("Starting Relay Server...")
 
@@ -31,6 +36,13 @@ func StartRelayServer(port string) {
 	}
 }
 
+// handleConnection processes an incoming connection to the relay server.
+// It reads the initial command from the connection to determine if it's a server
+// registering itself or a client attempting to connect to a server. Based on the
+// command, it either stores the server connection or stitches the client and server
+// connections together.
+//
+// conn is the incoming network connection to be handled.
 func handleConnection(conn net.Conn) {
 	// The first message from a connection determines if it's a server or a client.
 	buffer := make([]byte, 1024)

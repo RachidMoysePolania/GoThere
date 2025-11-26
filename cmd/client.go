@@ -10,7 +10,8 @@ import (
 
 var targetServerID string
 
-// clientCmd represents the client command
+// clientCmd represents the client command.
+// It starts the client agent, which connects to a relay server to communicate with a target server.
 var clientCmd = &cobra.Command{
 	Use:   "client",
 	Short: "Start the client agent",
