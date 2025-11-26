@@ -12,7 +12,8 @@ import (
 
 
 
-// rootCmd represents the base command when called without any subcommands
+// rootCmd represents the base command when called without any subcommands.
+// It serves as the root for all other commands in the application.
 var rootCmd = &cobra.Command{
 	Use:   "GoThere",
 	Short: "A brief description of your application",
@@ -29,6 +30,7 @@ to quickly create a Cobra application.`,
 
 // Execute adds all child commands to the root command and sets flags appropriately.
 // This is called by main.main(). It only needs to happen once to the rootCmd.
+// Execute starts the command-line interface.
 func Execute() {
 	err := rootCmd.Execute()
 	if err != nil {

@@ -17,6 +17,13 @@ var TARGET_SERVER_ID = ""
 
 // --- END CONFIGURATION ---
 
+// StartClientAgent initializes and runs the client agent.
+// It connects to the relay server, requests a connection to the target server,
+// and then forwards user input to the server and displays server responses.
+//
+// relayAddress is the IP address or hostname of the relay server.
+// relayPort is the port number of the relay server.
+// targetServerID is the unique identifier of the server to connect to.
 func StartClientAgent(relayAddress, relayPort, targetServerID string) {
 	RELAY_ADDR = fmt.Sprintf("%s:%s", relayAddress, relayPort)
 	TARGET_SERVER_ID = targetServerID
@@ -68,7 +75,11 @@ func StartClientAgent(relayAddress, relayPort, targetServerID string) {
 	}
 }
 
-// readFromServer continuously reads messages from the connection and prints them.
+// readFromServer continuously reads messages from the server via the provided connection
+// and prints them to the console. It runs in a separate goroutine to handle
+// asynchronous messages from the server.
+//
+// conn is the network connection to the server.
 func readFromServer(conn net.Conn) {
 	reader := bufio.NewReader(conn)
 	for {

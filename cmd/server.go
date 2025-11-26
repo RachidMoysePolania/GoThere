@@ -11,7 +11,8 @@ import (
 var relayAddress string
 var relayPort string
 
-// serverCmd represents the server command
+// serverCmd represents the server command.
+// It starts the server agent, which registers with a relay server and waits for client connections.
 var serverCmd = &cobra.Command{
 	Use:   "server",
 	Short: "Start the server",

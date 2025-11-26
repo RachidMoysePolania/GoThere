@@ -19,6 +19,12 @@ var SERVER_ID = uuid.New().String()
 
 // --- END CONFIGURATION ---
 
+// StartServerAgent initializes and runs the server agent.
+// It continuously attempts to connect to the relay server and register itself.
+// If the connection is lost, it will automatically try to reconnect.
+//
+// relayAddress is the IP address or hostname of the relay server.
+// port is the port number of the relay server.
 func StartServerAgent(relayAddress, port string) {
 	RELAY_ADDR = fmt.Sprintf("%s:%s", relayAddress, port)
 	log.Printf("Starting server agent with ID: %s", SERVER_ID)
@@ -32,7 +38,9 @@ func StartServerAgent(relayAddress, port string) {
 	}
 }
 
-// connectAndRegister dials the relay, registers the server, and handles the connection.
+// connectAndRegister dials the relay server, sends the registration command,
+// and then passes the connection to handleCommands to process incoming client commands.
+// It is designed to be called in a loop to handle reconnects.
 func connectAndRegister() {
 	// Dial the relay server
 	conn, err := net.Dial("tcp", RELAY_ADDR)
@@ -62,7 +70,11 @@ func connectAndRegister() {
 	handleCommands(conn)
 }
 
-// handleCommands is the main loop for reading data from the client (via the relay).
+// handleCommands reads and processes commands from a client connection.
+// It runs in a loop, echoing received messages back to the client.
+// This function is where the core server logic for handling client requests resides.
+//
+// conn is the network connection to the client.
 func handleCommands(conn net.Conn) {
 	// Use a buffered reader for efficiency
 	reader := bufio.NewReader(conn)
